@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-twitter-x-user-search-scraper",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"description": "Extract targeted Twitter (X.com) user profiles instantly. Scrape detailed metrics like follower counts, bios, locations, and verified status using specific search terms. Fast, reliable, and perfect for influencer research and competitor analysis.",
 	"keywords": [
 		"n8n-community-node-package",
