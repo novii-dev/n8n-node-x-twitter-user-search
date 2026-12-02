@@ -1,16 +1,22 @@
 {
 	"name": "n8n-nodes-twitter-x-user-search",
-	"version": "0.0.2",
-	"description": "Extract targeted Twitter (X.com) user profiles instantly. Scrape detailed metrics like follower counts, bios, locations, and verified status using specific search terms. Fast, reliable, and perfect for influencer research and competitor analysis.",
+	"version": "0.1.0",
+	"description": "Search X (Twitter) users by keyword and get full profiles: followers, following, bio, location, website, emails found in bios and verified status. Filter by follower count or verified accounts. Built for influencer discovery and lead lists.",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n-nodes",
-		"n8n"
+		"n8n",
+		"apify",
+		"scraper",
+		"twitter",
+		"x",
+		"twitter-scraper",
+		"x-scraper"
 	],
 	"license": "MIT",
 	"author": {
-    "name": "xtdata",
-    "email": "novidev.team@gmail.com"
+		"name": "xtdata",
+		"email": "novidev.team@gmail.com"
 	},
 	"engines": {
 		"node": ">=18.10"
@@ -57,5 +63,6 @@
 		"sharp": "^0.34.2",
 		"ts-jest": "^29.3.2",
 		"typescript": "5.9.2"
-	}
+	},
+	"homepage": "https://apify.com/xtdata/twitter-x-user-search-scraper?fpr=7hce1m"
 }

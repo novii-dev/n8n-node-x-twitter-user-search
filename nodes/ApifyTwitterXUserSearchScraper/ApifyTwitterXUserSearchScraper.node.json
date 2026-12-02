@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-twitter-x-user-search-scraper",
+	"node": "n8n-nodes-twitter-x-user-search",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": [

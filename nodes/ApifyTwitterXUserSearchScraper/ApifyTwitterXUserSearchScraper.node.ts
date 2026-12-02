@@ -3,7 +3,8 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
+	NodeConnectionTypes,
+	NodeOperationError,
 } from 'n8n-workflow';
 import { properties } from './ApifyTwitterXUserSearchScraper.properties';
 import { runActor } from './helpers/executeActor';
@@ -11,15 +12,15 @@ import { runActor } from './helpers/executeActor';
 // SNIPPET 1: Make sure the constants are correct
 export const ACTOR_ID = 'eks5cxdAlRUMSsOzb' as string;
 
-export const PACKAGE_NAME = 'n8n-nodes-twitter-x-user-search-scraper' as string;
+export const PACKAGE_NAME = 'n8n-nodes-twitter-x-user-search' as string;
 export const CLASS_NAME = 'ApifyTwitterXUserSearchScraper' as string;
 export const ClassNameCamel = CLASS_NAME.charAt(0).toLowerCase() + CLASS_NAME.slice(1); // make the first letter lowercase for name fields
 
 export const X_PLATFORM_HEADER_ID = 'n8n' as string;
 export const X_PLATFORM_APP_HEADER_ID = 'twitter-x-user-search-scraper-app' as string;
 
-export const DISPLAY_NAME = 'Apify Twitter (X.com) User Search Scraper' as string;
-export const DESCRIPTION = 'Extract targeted Twitter (X.com) user profiles instantly. Scrape detailed metrics like follower counts, bios, locations, and verified status using specific search terms. Fast, reliable, and perfect for influencer research and competitor analysis.' as string;
+export const DISPLAY_NAME = 'Apify X.com Twitter User Search Scraper' as string;
+export const DESCRIPTION = 'Search X (Twitter) users by keyword and get full profiles: followers, following, bio, location, website, emails found in bios and verified status. Filter by follower count or verified accounts. Built for influencer discovery and lead lists.' as string;
 
 export class ApifyTwitterXUserSearchScraper implements INodeType {
 	description: INodeTypeDescription = {
@@ -27,7 +28,7 @@ export class ApifyTwitterXUserSearchScraper implements INodeType {
 		name: ClassNameCamel,
 
 		// SNIPPET 2: Adjust the icon of your app
-		icon: 'file:logo.png',
+		icon: { light: 'file:logo.svg', dark: 'file:logo.svg' },
 		group: ['transform'],
 		// Mismatched version and defaultVersion as a minor hack to hide "Custom API Call" resource
 		version: [1],
@@ -41,8 +42,8 @@ export class ApifyTwitterXUserSearchScraper implements INodeType {
 		defaults: {
 			name: DISPLAY_NAME,
 		},
-		inputs: [NodeConnectionType.Main],
-		outputs: [NodeConnectionType.Main],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [
 			{
@@ -83,11 +84,7 @@ export class ApifyTwitterXUserSearchScraper implements INodeType {
 					pairedItem: { item: i },
 				});
 
-				if (Array.isArray(data)) {
-					returnData.push(...data.map(addPairedItem));
-				} else {
-					returnData.push(addPairedItem(data));
-				}
+				returnData.push(...data.map(addPairedItem));
 			} catch (error) {
 				if (this.continueOnFail()) {
 					returnData.push({
@@ -96,7 +93,7 @@ export class ApifyTwitterXUserSearchScraper implements INodeType {
 					});
 					continue;
 				}
-				throw error;
+				throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
 			}
 		}
 
