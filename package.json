@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-twitter-x-user-search",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Search X (Twitter) users by keyword and get full profiles: followers, following, bio, location, website, emails found in bios and verified status. Filter by follower count or verified accounts. Built for influencer discovery and lead lists.",
 	"keywords": [
 		"n8n-community-node-package",
